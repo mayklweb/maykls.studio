@@ -19,7 +19,7 @@ export default function About() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.set(wordsRef.current, { opacity: 0, filter: "blur(6px)" });
+      gsap.set(wordsRef.current, { opacity: 0, filter: "blur(5px)" });
 
       // Pauza qilingan timeline — bu yerda hech narsa avtomatik ishlamaydi,
       // progress'ni o'zimiz qo'lda boshqaramiz
@@ -35,7 +35,7 @@ export default function About() {
       ScrollTrigger.create({
         trigger: wrapRef.current,
         start: "top 90%",
-        end: "bottom 70%",
+        end: "bottom 60%",
         onUpdate: (self) => {
           // faqat progress OLDINGA (kattaroq) bo'lsa yangilaymiz
           maxProgress = Math.max(maxProgress, self.progress);

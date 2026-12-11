@@ -16,6 +16,20 @@
   --font-outfit: var(--outfit-font);
 }
 
+/* Chrome, Safari, Edge, Opera */
+html::-webkit-scrollbar {
+  display: none;
+}
+
+/* Firefox */
+html {
+  scrollbar-width: none;
+}
+
+/* Old Edge / IE */
+html {
+  -ms-overflow-style: none;
+}
 
 html,
 body {
@@ -100,4 +114,101 @@ body {
 .progressive-blur>div {
   -webkit-backdrop-filter: var(--blur-value);
   -webkit-mask: var(--mask-value);
+}
+
+
+.header {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  z-index: 100;
+
+  min-height: 56px;
+  box-sizing: border-box;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 1.25vw + 12px, 24px);
+
+  padding: 12px clamp(16px, 1.25vw + 12px, 24px);
+  isolation: isolate;
+}
+
+.blur {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.blur > div {
+  position: absolute;
+  inset: 0;
+}
+
+.blur > div:nth-child(1) {
+  backdrop-filter: blur(64px);
+  -webkit-backdrop-filter: blur(64px);
+  mask-image: linear-gradient(to bottom, black 0%, black 25%, transparent 37.5%);
+}
+
+.blur > div:nth-child(2) {
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  mask-image: linear-gradient(to bottom, transparent 12.5%, black 37.5%, transparent 50%);
+}
+
+.blur > div:nth-child(3) {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  mask-image: linear-gradient(to bottom, transparent 25%, black 50%, transparent 62.5%);
+}
+
+.blur > div:nth-child(4) {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  mask-image: linear-gradient(to bottom, transparent 37.5%, black 62.5%, transparent 75%);
+}
+
+.blur > div:nth-child(5) {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  mask-image: linear-gradient(to bottom, transparent 50%, black 75%, transparent 87.5%);
+}
+
+.blur > div:nth-child(6) {
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  mask-image: linear-gradient(to bottom, transparent 62.5%, black 87.5%, transparent 100%);
+}
+
+.blur > div:nth-child(7) {
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+  mask-image: linear-gradient(to bottom, transparent 75%, black 100%);
+}
+
+.blur > div:nth-child(8) {
+  backdrop-filter: blur(0.5px);
+  -webkit-backdrop-filter: blur(0.5px);
+  mask-image: linear-gradient(to bottom, transparent 87.5%, black 100%);
+}
+
+.header__area {
+  min-width: 0;
+}
+
+.header__area--start {
+  justify-self: start;
+}
+
+.header__area--end {
+  justify-self: end;
+}
+
+.header__crest {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }

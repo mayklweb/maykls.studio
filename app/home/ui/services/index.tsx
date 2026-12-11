@@ -69,51 +69,30 @@ export default function Services() {
       <div className="container">
         <div>
           <p>What We Do</p>
-        <div
-          ref={wrapRef}
-          className="mt-20 grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-3"
-        >
-          {services.map((service, i) => {
-            const Icon = service.icon;
-            return (
-              <div key={service.name}>
-                {/* Yuqoridagi yupqa chiziq */}
-                <div
-                  ref={(el) => {
-                    if (el) linesRef.current[i] = el;
-                  }}
-                  className="h-px w-full bg-[#0000ff]/25"
-                />
+          <div
+            ref={wrapRef}
+            className="mt-20 grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-3"
+          >
+            {services.map((service, i) => {
+              return (
+                <div key={service.name}>
+                  <p className="font-syne text-2xl tracking-tight text-[#0000ff] md:text-3xl mb-2 leading-[120%]">
+                    {service.name}
+                  </p>
+                  <div
+                    ref={(el) => {
+                      if (el) linesRef.current[i] = el;
+                    }}
+                    className="h-px w-full bg-[#0000ff]"
+                  />
 
-                <div
-                  ref={(el) => {
-                    if (el) contentRef.current[i] = el;
-                  }}
-                  className="mt-8"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <Icon
-                        strokeWidth={1.5}
-                        className="h-7 w-7 text-[#0000ff]"
-                      />
-                      <span className="font-syne text-[26px] tracking-tight text-[#0000ff] md:text-[30px]">
-                        {service.name}
-                      </span>
-                    </div>
-                    <span className="whitespace-nowrap text-sm text-[#0000ff]/60">
-                      {service.duration}
-                    </span>
-                  </div>
-
-                  <p className="mt-6 text-[15px] leading-relaxed text-[#0000ff]/80">
+                  <p className="mt-4 text-base leading-[120%] text-[#0000ff]/80">
                     {service.desc}
                   </p>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

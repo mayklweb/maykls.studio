@@ -6,6 +6,7 @@ import LayoutClient from "./layout-client.tsx";
 import localFont from "next/font/local";
 import { Averia_Serif_Libre, Syne, Outfit } from "next/font/google";
 import Link from "next/link";
+import Image from "next/image";
 
 const syne = Syne({
   subsets: ["latin"],
@@ -93,7 +94,7 @@ const instrumentSerif = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "MAYKLSTUDIO - Your Future Partner",
+  title: "Oddiy Studio - Your Future Partner",
   description:
     "Creative studio specializing in web design, development, and digital marketing to elevate your brand's online presence.",
   icons: {
@@ -114,9 +115,9 @@ export default function RootLayout({
       >
         <AppProvider>
           <LayoutClient>
-            {/* <Header /> */}
-            <div className="relative w-full overflow-hidden">
-              <header className="fixed top-0 z-100 w-full py-2.5 px-5 flex  justify-between bg-transparent">
+            <Header />
+            <div className="hidden relative w-full overflow-hidden">
+              <header className="fixed top-0 z-100 w-full py-2.5 px-5 flex justify-between bg-transparent">
                 <div className="flex w-full items-center justify-between ">
                   <div>
                     <Link
@@ -169,6 +170,17 @@ export default function RootLayout({
               </div>
             </div>
             {children}
+            <footer>
+              <div className="relative w-full h-[calc(100vh-40rem)] overflow-hidden">
+                <Image
+                  src="/footer-background-image-bg.webp"
+                  alt=""
+                  fill
+                  sizes="100vw"
+                  className="object-cover object-bottom"
+                />
+              </div>
+            </footer>
           </LayoutClient>
         </AppProvider>
       </body>
